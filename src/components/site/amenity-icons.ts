@@ -1,0 +1,58 @@
+import {
+  Bath,
+  Bell,
+  Camera,
+  Car,
+  CookingPot,
+  Dumbbell,
+  Fan,
+  Fence,
+  KeyRound,
+  Laptop,
+  Lock,
+  type LucideIcon,
+  ShieldCheck,
+  Snowflake,
+  Sparkles,
+  Sun,
+  Trees,
+  Tv,
+  Umbrella,
+  Utensils,
+  WashingMachine,
+  Waves,
+  WavesLadder,
+  Wifi,
+} from "lucide-react";
+
+export const AMENITY_ICONS: Record<string, LucideIcon> = {
+  pool: WavesLadder,
+  sea_view: Waves,
+  wifi: Wifi,
+  air_conditioning: Snowflake,
+  tv: Tv,
+  workspace: Laptop,
+  full_kitchen: CookingPot,
+  kitchen: CookingPot,
+  free_parking: Car,
+  night_guard: ShieldCheck,
+  garden: Trees,
+  outdoor_cameras: Camera,
+  terrace: Sun,
+  balcony: Fence,
+  beach_access: Umbrella,
+  washing_machine: WashingMachine,
+  fan: Fan,
+  safety_detectors: Bell,
+  smoke_detector: Bell,
+  self_check_in: KeyRound,
+  room_lock: Lock,
+  private_bathroom: Bath,
+  gym: Dumbbell,
+  restaurant: Utensils,
+};
+
+export const amenityIcon = (key: string): LucideIcon => AMENITY_ICONS[key] ?? Sparkles;
+
+/** Équipements proposés dans le dashboard (clés traduites dans messages/*.json → amenities). */
+export const AMENITY_KEYS = Object.keys(AMENITY_ICONS);

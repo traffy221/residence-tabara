@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* Palette du crépuscule : marine (titres, boutons sur fond clair), nuit (fonds sombres), soleil (action), terre (latérite), crème (texte sur image). */
+@theme {
+  --color-lin-50: #f7f4ee;
+  --color-lin-100: #eee8de;
+  --color-lin-200: #e0d7c9;
+  --color-lin-300: #cdbfb0;
+  --color-marine-400: #5b7fb5;
+  --color-marine-500: #1c3d70;
+  --color-marine-600: #152f58;
+  --color-marine-700: #102443;
+  --color-atlantic-500: #2f6163;
+  --color-atlantic-600: #214a4c;
+  --color-atlantic-700: #16393b;
+  --color-laiton-400: #c9a470;
+  --color-nuit-900: #10244a;
+  --color-nuit-800: #1a3463;
+  --color-soleil-400: #f7c263;
+  --color-soleil-500: #f0b04a;
+  --color-terre-500: #a34a2c;
+  --color-braise-500: #c65a32;
+  --color-creme: #fff1d6;
+  --color-ink-900: #14233f;
+  --color-ink-700: #45526b;
+  --color-ink-500: #626d84;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+}
+
+/* Couleurs du paysage dessiné */
+:root {
+  --ciel-jour: linear-gradient(#f7efdf, #f8e6c9 30%, #f6d09f 48%, #f2b583 60%);
+  --ciel-soir: linear-gradient(#f6ead6, #f8e0c0 30%, #f5c797 48%, #f1ac78 60%);
+  --astre: #fff4d8;
+  --mer: linear-gradient(#f3c79a, #5d86a8 16%, #2c5a86 46%, #17365f);
+  --dune-1: #e09a63;
+  --dune-2: #c97346;
+  --dune-3: #a24e30;
+  --piste: #c97346;
+  --sable: #f0c592;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-lin-50 text-ink-900 font-sans antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-optical-sizing: auto;
+    font-weight: 300;
+  }
+  h1, h2, h3 {
+    @apply font-display text-marine-500 text-balance tracking-[-0.012em];
+  }
+  h3 {
+    font-weight: 400;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-marine-500;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-marine-500 text-white hover:bg-marine-600;
+}
+/* Action sur fond sombre */
+@utility btn-sun {
+  @apply btn bg-soleil-500 text-nuit-900 hover:bg-soleil-400;
+}
+@utility btn-secondary {
+  @apply btn border border-ink-900/30 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-white;
+}
+@utility btn-whatsapp {
+  @apply btn border border-current/40 bg-transparent hover:border-current;
+}
+@utility card {
+  @apply rounded-xs border border-ink-900/10 bg-white;
+}
+@utility field-label {
+  @apply mb-1 block text-sm font-medium text-ink-700;
+}
+@utility field {
+  @apply w-full rounded-xs border border-ink-900/15 bg-white px-3 py-2.5 text-base text-ink-900 placeholder:text-ink-500 focus:border-marine-500 focus:outline-none focus:ring-2 focus:ring-marine-500/30;
+}
+@utility eyebrow {
+  @apply text-sm font-medium text-marine-500;
+}
+
+/* En-tête clair. Transparent en haut d'une page qui s'ouvre sur une grande image : texte crème sur une photo, marine sur le paysage. */
+.entete {
+  background: var(--color-lin-50);
+  color: var(--color-nuit-900);
+  box-shadow: 0 1px rgb(from var(--color-nuit-900) r g b / 0.12);
+}
+:root:has(.entree) .entete[data-scrolled="false"] {
+  background: transparent;
+  box-shadow: none;
+}
+:root:has(.entree.avec-photo) .entete[data-scrolled="false"] {
+  color: var(--color-creme);
+}
+.etape:not(.avec-photo) .mot :is(h1, h2) {
+  color: var(--color-nuit-900);
+}
+
+/* Grande image : le paysage (ou la photo) et, en bas, un panneau posé sur le sol. */
+.etape {
+  position: relative;
+  height: 92svh;
+  min-height: 560px;
+  margin-bottom: -1px;
+  overflow: hidden;
+  background: var(--color-nuit-900);
+}
+.etape.entree {
+  height: 100svh;
+  margin-top: -5rem;
+}
+.panneau {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+/* Paysage. `--p` choisit l'endroit montré, `--q` est l'écart à Thiès. */
+.panorama {
+  --q: calc(var(--p) - 0.5);
+  --soir: calc(var(--q) * 2);
+  --zenith: 44;
+  --car-x: 8;
+  --car-width: 30cqh;
+  position: absolute;
+  inset: 0 0 10%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--color-nuit-900);
+}
+.panorama > * {
+  position: absolute;
+}
+/* Le ciel et la mer s'arrêtent derrière le sol, pour un bas de décor net. */
+.ciel {
+  inset: 0 0 20%;
+}
+.ciel-jour {
+  background: var(--ciel-jour);
+}
+.ciel-soir {
+  background: var(--ciel-soir);
+  opacity: var(--soir);
+}
+.soleil {
+  left: 0;
+  top: 0;
+  width: 25cqh;
+  height: 25cqh;
+  margin: -12.5cqh 0 0 -12.5cqh;
+  border-radius: 50%;
+  background: var(--astre);
+  box-shadow: 0 0 18cqh 5cqh color-mix(in srgb, var(--astre) 45%, transparent);
+  transform: translate(calc((76 - 14 * var(--p)) * 1cqw), calc((var(--zenith) + (51 - var(--zenith)) * 4 * var(--q) * var(--q)) * 1cqh));
+}
+.mer {
+  inset: 58cqh 0 20cqh;
+  background: var(--mer);
+}
+.reflets {
+  position: absolute;
+  top: 0;
+  left: 62cqw;
+  height: 22cqh;
+  translate: -50% 0;
+}
+.plan {
+  left: 0;
+  top: 0;
+  height: 100cqh;
+  max-width: none;
+  transform: translateX(calc(var(--p) * (100cqw - 100%)));
+}
+/* Les plans lointains s'arrêtent derrière le sol : pas de liseré en bas. */
+.plan:not(.sol) {
+  clip-path: inset(0 0 18%);
+}
+.car {
+  left: calc(var(--car-x) * 1cqw);
+  top: calc(78.4cqh - var(--car-width) * 0.506);
+  width: var(--car-width);
+}
+.voile {
+  inset: 0;
+  background: linear-gradient(rgb(from var(--color-nuit-900) r g b / 0.6), rgb(from var(--color-nuit-900) r g b / 0.15) 45%, var(--color-nuit-900));
+}
+
+/* Titres posés sur l'image */
+.mot {
+  inset: 0;
+}
+.nom {
+  text-align: center;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.nom {
+  padding-top: max(7rem, 17cqh);
+  font-size: min(13.6cqw, 34cqh);
+}
+/* Accueil : ciel du soir complet. */
+.accueil .panorama {
+  --soir: 1;
+  bottom: 14%;
+}
+/* Le grand baobab de Thiès passerait devant le titre. */
+.accueil .arbre-thies {
+  display: none;
+}
+.maison .mot {
+  z-index: 1;
+}
+/* Sur petit écran, les noms passent devant les arbres pour rester lisibles. */
+@media (max-width: 63.99rem) {
+  .mot {
+    z-index: 1;
+  }
+}
+@media (max-width: 47.99rem) {
+  .maison .panorama {
+    bottom: 20%;
+  }
+}
+@media (min-width: 64rem) {
+  .panorama {
+    --car-x: 12;
+    --car-width: 38cqh;
+    bottom: 0;
+  }
+  .accueil .panorama {
+    bottom: 11%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
