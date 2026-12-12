@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { signOutAction } from "@/app/admin/actions";
+import { Logo } from "@/components/site/Logo";
 import { cn } from "@/lib/format";
 
 const DAILY = [
@@ -69,7 +70,7 @@ export function SideNav({ email, pending }: { email: string; pending: number }) 
   const active = useActive();
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-ink-900/10 bg-lin-100 p-4 lg:flex">
-      <Link href="/admin" className="px-3 pt-2 pb-8 font-display text-2xl text-marine-500">Résidence Tabara</Link>
+      <Link href="/admin" className="px-3 pt-2 pb-8"><Logo className="h-11" /></Link>
       <nav aria-label="Tableau de bord" className="flex-1 space-y-1">
         {DAILY.map((i) => <SideLink key={i.href} item={i} active={active(i.href)} pending={i.href.endsWith("reservations") ? pending : 0} />)}
         <div className="h-5" />

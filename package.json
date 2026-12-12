@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed:generate": "node scripts/generate-seed.ts"
+    "seed:generate": "node scripts/generate-seed.ts",
+    "logos:generate": "node scripts/generate-logos.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

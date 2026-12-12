@@ -5,6 +5,7 @@ import { getPublishedProperties } from "@/lib/data/catalog";
 import { Frise } from "./Frise";
 import { HeaderShell } from "./HeaderShell";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
 
@@ -20,8 +21,9 @@ export async function Header({ locale }: { locale: string }) {
   return (
     <HeaderShell>
       <div className="container-page flex h-20 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="font-display text-[1.7rem] leading-none whitespace-nowrap lg:justify-self-start lg:text-[2.1rem]">
-          Résidence Tabara
+        <Link href="/" className="lg:justify-self-start">
+          <Logo className="logo-fonce h-11 lg:h-13" />
+          <Logo inverse className="logo-clair h-11 lg:h-13" />
         </Link>
 
         <nav className="hidden items-center gap-9 text-[17px] font-medium lg:flex" aria-label={t("main")}>

@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { type ReactNode, useRef } from "react";
+import { Logo } from "./Logo";
 
 /** Menu plein écran. `<dialog>` gère le focus et la touche Échap ; choisir un lien le referme. */
 export function MobileMenu({ label, closeLabel, children }: { label: string; closeLabel: string; children: ReactNode }) {
@@ -19,7 +20,7 @@ export function MobileMenu({ label, closeLabel, children }: { label: string; clo
       >
         <div className="flex min-h-full flex-col">
           <div className="flex h-20 shrink-0 items-center justify-between px-4 sm:px-8">
-            <span className="font-display text-[1.7rem] leading-none">Résidence Tabara</span>
+            <Logo inverse className="h-11" />
             <button type="button" onClick={() => ref.current?.close()} aria-label={closeLabel} className="flex size-11 items-center justify-center">
               <X className="size-6" aria-hidden />
             </button>

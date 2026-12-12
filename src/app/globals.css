@@ -110,6 +110,14 @@
 :root:has(.entree.avec-photo) .entete[data-scrolled="false"] {
   color: var(--color-creme);
 }
+/* Le logo suit : version claire uniquement sur une photo. */
+.entete .logo-clair,
+:root:has(.entree.avec-photo) .entete[data-scrolled="false"] .logo-fonce {
+  display: none;
+}
+:root:has(.entree.avec-photo) .entete[data-scrolled="false"] .logo-clair {
+  display: block;
+}
 .etape:not(.avec-photo) .mot :is(h1, h2) {
   color: var(--color-nuit-900);
 }

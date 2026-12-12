@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ActionForm, SubmitButton } from "@/components/admin/ActionForm";
+import { Logo } from "@/components/site/Logo";
 import { isDemoAdminOpen, isDemoMode } from "@/lib/env";
 import { signInAction } from "../actions";
 
@@ -16,8 +17,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
   return (
     <div className="grid min-h-dvh place-items-center bg-(image:--ciel-jour) p-4">
       <div className="w-full max-w-sm bg-white p-8 sm:p-10">
-        <h1 className="text-3xl">Résidence Tabara</h1>
-        <p className="mt-1 text-ink-700">Espace du gérant</p>
+        <Logo kind="complet" className="mx-auto h-36" />
+        <h1 className="mt-8 text-3xl">Espace du gérant</h1>
         {typeof error === "string" && ERRORS[error] && (
           <p role="alert" className="mt-4 rounded-xs bg-red-50 px-3 py-2 text-sm text-red-800">{ERRORS[error]}</p>
         )}

@@ -39,7 +39,10 @@ export function pageMetadata(opts: {
       url: alternates?.canonical as string,
       locale: opts.locale === "fr" ? "fr_SN" : "en_US",
       alternateLocale: opts.locale === "fr" ? ["en_US"] : ["fr_SN"],
-      images: opts.image ? [{ url: opts.image }] : undefined,
+      // Sans photo : image au logo (app/[locale]/opengraph-image.tsx), à citer ici car ce bloc remplace celui du layout.
+      images: opts.image
+        ? [{ url: opts.image }]
+        : [{ url: absoluteUrl(`${opts.locale === routing.defaultLocale ? "" : `/${opts.locale}`}/opengraph-image`), width: 1200, height: 630, alt: "Résidence Tabara" }],
     },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
   };
