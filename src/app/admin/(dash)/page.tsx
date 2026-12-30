@@ -37,10 +37,15 @@ export default async function TodayPage() {
   const inHouse = stays.filter((s) => s.start < today && s.end > today);
   const agenda = eachNight(today, addDays(today, AGENDA_DAYS)).map((d) => ({ d, in: arrivals(d), out: departures(d) })).filter((x) => x.d === today || x.in.length || x.out.length);
   const [first] = agenda;
-  const intro =
-    !first.in.length && !first.out.length
-      ? "Aucune arrivée ni départ aujourd'hui."
-      : `${[first.in.length && plural(first.in.length, "arrivée"), first.out.length && plural(first.out.length, "départ")].filter(Boolean).join(" et ")} aujourd'hui.`;
+  const due = pending.reduce((s, b) => s + b.total_amount, 0);
+  const night = inHouse.length + first.in.length;
+  // Une couleur par sens, reprise dans toute la page : vert pour les arrivées, rouge terre pour les départs, jaune pour l'argent attendu.
+  const summary = [
+    { value: first.in.length, label: first.in.length > 1 ? "arrivées aujourd'hui" : "arrivée aujourd'hui", href: "/admin/calendrier", tone: "bg-atlantic-600 text-white" },
+    { value: first.out.length, label: first.out.length > 1 ? "départs aujourd'hui" : "départ aujourd'hui", href: "/admin/calendrier", tone: "bg-terre-500 text-white" },
+    { value: night, label: night > 1 ? "séjours cette nuit" : "séjour cette nuit", href: "/admin/reservations?vue=encours", tone: "bg-marine-500 text-white" },
+    { value: due ? formatXOF(due) : 0, label: "à encaisser", href: "/admin/reservations?vue=encaisser", tone: "bg-soleil-400 text-nuit-900" },
+  ];
 
   const outlook = eachNight(today, addDays(today, OUTLOOK_DAYS));
   const houses = catalog.properties.map((p) => {
@@ -63,7 +68,6 @@ export default async function TodayPage() {
   return (
     <>
       <PageTitle
-        intro={intro}
         actions={<Link href="/admin/reservations/nouvelle" className="btn-primary px-5 py-2.5"><Plus className="size-4" aria-hidden /> Ajouter une réservation</Link>}
       >
         {capitalize(formatDate(today, "fr", { weekday: "long", day: "numeric", month: "long" }))}
@@ -83,17 +87,28 @@ export default async function TodayPage() {
         </div>
       )}
       {brokenCalendars.length > 0 && (
-        <p className="mb-6 flex flex-wrap items-center gap-x-2 rounded-xs bg-soleil-400/35 px-5 py-4 text-nuit-900">
-          <CircleAlert className="size-5 shrink-0" aria-hidden />
-          {plural(brokenCalendars.length, "calendrier")} Airbnb, Booking ou Abritel {brokenCalendars.length > 1 ? "ne sont plus à jour" : "n'est plus à jour"}.
-          <Link href="/admin/plateformes" className="font-semibold underline">Voir le problème</Link>
+        <p className="mb-6 flex items-start gap-x-3 rounded-xs border border-soleil-500 bg-soleil-400/25 px-5 py-4 text-nuit-900">
+          <CircleAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
+          <span>{plural(brokenCalendars.length, "calendrier")} Airbnb, Booking ou Abritel {brokenCalendars.length > 1 ? "ne sont plus à jour" : "n'est plus à jour"}.{" "}
+          <Link href="/admin/plateformes" className="font-semibold underline">Voir le problème</Link></span>
         </p>
       )}
+
+      <ul className="mb-10 grid grid-cols-2 lg:grid-cols-4">
+        {summary.map((s) => (
+          <li key={s.label} className="contents">
+            <Link href={s.href} className={cn("flex flex-col justify-end px-5 py-5 hover:underline focus-visible:-outline-offset-4 focus-visible:outline-current", s.tone)}>
+              <span className="text-2xl leading-tight font-semibold tabular-nums sm:text-3xl">{s.value}</span>
+              <span>{s.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       <div className="grid gap-10 xl:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-10">
           {pending.length > 0 && (
-            <Section title="À encaisser" aside={`${formatXOF(pending.reduce((s, b) => s + b.total_amount, 0))} attendus`}>
+            <Section title="À encaisser" aside={plural(pending.length, "paiement attendu", "paiements attendus")}>
               <ul className="card divide-y divide-ink-900/10">
                 {pending.map((b) => {
                   const left = timeLeft(b.expires_at, now);

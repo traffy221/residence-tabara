@@ -20,8 +20,8 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(180deg, #f6ead6 0%, #f8e0c0 40%, #f5c797 75%, #f1ac78 100%)",
-          color: "#10244a",
+          background: "linear-gradient(180deg, #ffeac2 0%, #ffd183 40%, #ffa94d 75%, #ff8a4a 100%)",
+          color: "#0a2368",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- image dessinée, `alt` est exporté plus haut */}

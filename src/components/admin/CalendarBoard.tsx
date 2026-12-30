@@ -90,7 +90,7 @@ export function CalendarBoard({ houses, bars, from, days, today }: { houses: Boa
 
           {houses.map((h) => (
             <div key={h.id}>
-              <div className="border-b border-ink-900/10 bg-lin-100"><p className="sticky left-0 w-max px-3 py-2 font-semibold sm:px-4">{h.name}</p></div>
+              <div className="border-b border-ink-900/10 bg-lin-200"><p className="sticky left-0 w-max px-3 py-2 font-semibold text-marine-600 sm:px-4">{h.name}</p></div>
               {h.rooms.map((room) => (
                 <div key={room.id} className="flex border-b border-ink-900/10 last:border-b-0">
                   <div className={cn(name, "flex items-center bg-white py-2 text-sm leading-snug sm:text-base")}>{room.name}</div>

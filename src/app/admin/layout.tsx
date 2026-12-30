@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={`${body.variable} ${heading.variable}`}>
-      <body className="min-h-dvh bg-lin-50 text-base">{children}</body>
+      <body className="gestion min-h-dvh bg-lin-50 text-base">{children}</body>
     </html>
   );
 }

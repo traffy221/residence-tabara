@@ -71,7 +71,7 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/[pro
   const cover = media[0];
   const nightly = rates.filter((r) => r.period === "night").map((r) => r.amount / PERIOD_NIGHTS[r.period]);
   const priceFrom = nightly.length ? Math.min(...nightly) : null;
-  const gallery = media.slice(2, 8);
+  const gallery = media.slice(2);
   const rooms = units.filter((u) => u.kind === "room");
   const sea = sceneFor(property.slug) === "saly";
   const facts = [
@@ -184,11 +184,26 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/[pro
       {gallery.length > 0 && (
         <section aria-label={t("gallery")}>
           <ul className="grid grid-cols-2 gap-1 pt-1 md:grid-cols-3">
-            {gallery.map((m) => (
-              <li key={m.id} className="relative aspect-[4/3]">
-                <Image src={mediaUrl(m.storage_path)} alt={tr(m.alt, locale) || property.name} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
+            {gallery.map((m, i) => {
+              // La première est en grand (4 cases sur ordinateur). La dernière s'élargit pour ne pas laisser de case vide.
+              const big = i === 0 && gallery.length > 2;
+              const last = i === gallery.length - 1 && gallery.length > 2;
+              const rest = gallery.length % 3;
+              return (
+              <li
+                key={m.id}
+                className={cn(
+                  "relative aspect-[4/3]",
+                  big && "col-span-2 md:row-span-2",
+                  last && gallery.length % 2 === 0 && "max-md:col-span-2 max-md:aspect-[8/3]",
+                  last && rest === 1 && "md:col-span-3 md:aspect-[4/1]",
+                  last && rest === 2 && "md:col-span-2 md:aspect-auto",
+                )}
+              >
+                <Image src={mediaUrl(m.storage_path)} alt={tr(m.alt, locale) || property.name} fill sizes={big || last ? "(min-width: 768px) 67vw, 100vw" : "(min-width: 768px) 33vw, 50vw"} className="object-cover" />
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       )}
@@ -300,7 +315,7 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/[pro
       </section>
 
       {others.map((o) => (
-        <section key={o.id} className={cn(sceneFor(o.slug) === "saly" ? "bg-terre-500 text-creme" : "bg-linear-to-b from-[#e6a673] to-[#f6d9a8] text-nuit-900")}>
+        <section key={o.id} className={cn(sceneFor(o.slug) === "saly" ? "bg-terre-500 text-creme" : "bg-linear-to-b from-[#ff8f45] to-[#ffcf6b] text-nuit-900")}>
           <div className="container-page py-16 lg:py-24">
             <p className="text-lg">{t("otherProperty")}</p>
             <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-8">

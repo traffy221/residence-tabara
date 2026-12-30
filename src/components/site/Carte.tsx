@@ -32,7 +32,7 @@ const at = (p: readonly [number, number]) => `${n(p[0])} ${n(p[1])}`;
 export function Carte({ label, airport, ocean, focus, className }: { label: string; airport: string; ocean: string; focus?: "thies" | "saly"; className?: string }) {
   return (
     <svg viewBox="0 0 775 704" role="img" aria-label={label} overflow="visible" className={className}>
-      <rect x="-1200" y="-1200" width="3200" height="3200" fill="#2c5a86" />
+      <rect x="-1200" y="-1200" width="3200" height="3200" fill="#0b74c9" />
       <path d={`${coast}L2000 1400V-800Z`} fill="var(--sable)" stroke="var(--color-creme)" strokeWidth="5" strokeLinejoin="round" />
       <g fill="none" stroke="var(--color-terre-500)" strokeWidth="5" strokeLinecap="round" strokeDasharray="1 13">
         <path d={`M${at(DAKAR)}Q${at(project([14.765, -17.36]))} ${at(JUNCTION)}T${at(AIRPORT)}`} />

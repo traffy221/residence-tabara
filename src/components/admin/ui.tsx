@@ -12,8 +12,8 @@ export const STATUS_LABEL: Record<BookingStatus, string> = {
 };
 
 const STATUS_TONE: Record<BookingStatus, string> = {
-  pending_payment: "bg-soleil-400/50 text-nuit-900",
-  confirmed: "bg-atlantic-500/15 text-atlantic-700",
+  pending_payment: "bg-soleil-400 text-nuit-900",
+  confirmed: "bg-atlantic-600 text-white",
   cancelled: "bg-red-100 text-red-800",
   expired: "bg-lin-200 text-ink-700",
 };
@@ -24,12 +24,12 @@ export function StatusBadge({ status }: { status: BookingStatus }) {
 
 /** Une couleur par provenance, la même partout. */
 export const SOURCE_STYLE: Record<OccupancySource | "pending", { label: string; className: string }> = {
-  booking: { label: "Site", className: "bg-marine-500 text-white" },
+  booking: { label: "Site", className: "bg-nuit-900 text-white" },
   pending: { label: "À encaisser", className: "bg-soleil-400 text-nuit-900" },
-  airbnb: { label: "Airbnb", className: "bg-[#c93a55] text-white" },
-  booking_com: { label: "Booking", className: "bg-[#2a74c4] text-white" },
-  abritel: { label: "Abritel", className: "bg-[#1d756c] text-white" },
-  other: { label: "Autre", className: "bg-[#6d5a8c] text-white" },
+  airbnb: { label: "Airbnb", className: "bg-[#d92c4f] text-white" },
+  booking_com: { label: "Booking", className: "bg-[#1477d4] text-white" },
+  abritel: { label: "Abritel", className: "bg-[#0b7f86] text-white" },
+  other: { label: "Autre", className: "bg-[#59647c] text-white" },
   block: { label: "Bloqué", className: "bg-lin-300 text-ink-900" },
 };
 

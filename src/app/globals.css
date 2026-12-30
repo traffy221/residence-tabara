@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-/* Palette du crépuscule : marine (titres, boutons sur fond clair), nuit (fonds sombres), soleil (action), terre (latérite), crème (texte sur image). */
+/* Palette vive du crépuscule : marine (titres, boutons sur fond clair), nuit (fonds sombres), soleil (action), terre (latérite), crème (texte sur image). */
 @theme {
-  --color-lin-50: #f7f4ee;
-  --color-lin-100: #eee8de;
-  --color-lin-200: #e0d7c9;
-  --color-lin-300: #cdbfb0;
-  --color-marine-400: #5b7fb5;
-  --color-marine-500: #1c3d70;
-  --color-marine-600: #152f58;
-  --color-marine-700: #102443;
-  --color-atlantic-500: #2f6163;
-  --color-atlantic-600: #214a4c;
-  --color-atlantic-700: #16393b;
-  --color-laiton-400: #c9a470;
-  --color-nuit-900: #10244a;
-  --color-nuit-800: #1a3463;
-  --color-soleil-400: #f7c263;
-  --color-soleil-500: #f0b04a;
-  --color-terre-500: #a34a2c;
-  --color-braise-500: #c65a32;
-  --color-creme: #fff1d6;
+  --color-lin-50: #fffaf0;
+  --color-lin-100: #fff0d9;
+  --color-lin-200: #fce0b4;
+  --color-lin-300: #edc48b;
+  --color-marine-400: #4c8bf0;
+  --color-marine-500: #0b4cc2;
+  --color-marine-600: #083c9e;
+  --color-marine-700: #0a2c78;
+  --color-atlantic-500: #00808a;
+  --color-atlantic-600: #00656f;
+  --color-atlantic-700: #005059;
+  --color-laiton-400: #eab04e;
+  --color-nuit-900: #0a2368;
+  --color-nuit-800: #103390;
+  --color-soleil-400: #ffcf4a;
+  --color-soleil-500: #ffb703;
+  --color-terre-500: #c43510;
+  --color-braise-500: #ea5420;
+  --color-creme: #fff4dc;
   --color-ink-900: #14233f;
   --color-ink-700: #45526b;
   --color-ink-500: #626d84;
@@ -31,15 +31,26 @@
 
 /* Couleurs du paysage dessiné */
 :root {
-  --ciel-jour: linear-gradient(#f7efdf, #f8e6c9 30%, #f6d09f 48%, #f2b583 60%);
-  --ciel-soir: linear-gradient(#f6ead6, #f8e0c0 30%, #f5c797 48%, #f1ac78 60%);
-  --astre: #fff4d8;
-  --mer: linear-gradient(#f3c79a, #5d86a8 16%, #2c5a86 46%, #17365f);
-  --dune-1: #e09a63;
-  --dune-2: #c97346;
-  --dune-3: #a24e30;
-  --piste: #c97346;
-  --sable: #f0c592;
+  --ciel-jour: linear-gradient(#fff0cf, #ffdf9b 30%, #ffbf5e 48%, #ff9550 60%);
+  --ciel-soir: linear-gradient(#ffeac2, #ffd183 30%, #ffa94d 48%, #ff7f45 60%);
+  --astre: #fff3b8;
+  --mer: linear-gradient(#ffb066, #2fa3d6 16%, #0b74c9 46%, #0a4aa3);
+  --dune-1: #ff9d4a;
+  --dune-2: #f06f2c;
+  --dune-3: #cc3f17;
+  --piste: #f06f2c;
+  --sable: #ffcb70;
+}
+
+/* Tableau de bord : fonds neutres et froids, pour que seules les couleurs utiles ressortent (vert = arrivée, confirmé). */
+.gestion {
+  --color-lin-50: #f3f6fc;
+  --color-lin-100: #e8edf8;
+  --color-lin-200: #d8e0f0;
+  --color-lin-300: #bcc7dc;
+  --color-atlantic-500: #0e8a55;
+  --color-atlantic-600: #0b7a4a;
+  --color-atlantic-700: #075c37;
 }
 
 @layer base {
@@ -207,7 +218,9 @@
 }
 .voile {
   inset: 0;
-  background: linear-gradient(rgb(from var(--color-nuit-900) r g b / 0.6), rgb(from var(--color-nuit-900) r g b / 0.15) 45%, var(--color-nuit-900));
+  background:
+    linear-gradient(rgb(from var(--color-nuit-900) r g b / 0.7), transparent 24%),
+    linear-gradient(transparent 42%, rgb(from var(--color-nuit-900) r g b / 0.72) 74%, var(--color-nuit-900));
 }
 
 /* Titres posés sur l'image */
@@ -223,6 +236,11 @@
 .nom {
   padding-top: max(7rem, 17cqh);
   font-size: min(13.6cqw, 34cqh);
+}
+.avec-photo .nom {
+  padding-top: 0;
+  text-align: left;
+  font-size: min(13.4vw, clamp(3.5rem, 9vw, 8.5rem));
 }
 /* Accueil : ciel du soir complet. */
 .accueil .panorama {

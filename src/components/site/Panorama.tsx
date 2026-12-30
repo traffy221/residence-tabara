@@ -54,9 +54,9 @@ export function Panorama({ children, car = false }: { children?: ReactNode; car?
         {/* Pirogue peinte */}
         <g transform="translate(3960 572) scale(.42)">
           <g>
-            <path d="M-60-60C10 10 120 26 290 26C450 26 570 6 690-84C664 6 586 66 440 70H150C40 66-24 18-60-60Z" fill="#14558f" />
-            <path d="M-42-34C40 20 130 36 290 36C448 36 560 16 668-52L656-28C566 40 448 54 290 54C134 54 36 36-26-14Z" fill="#ffb01f" />
-            <path d="M40 22l16 12 16-10 18 16 20-12 20 14 22-12 22 14 22-12 24 12 22-12 24 12 24-12 24 10 24-12 24 8 24-14 24 4 24-16" fill="none" stroke="#c2263f" strokeWidth="8" />
+            <path d="M-60-60C10 10 120 26 290 26C450 26 570 6 690-84C664 6 586 66 440 70H150C40 66-24 18-60-60Z" fill="#0b5fd0" />
+            <path d="M-42-34C40 20 130 36 290 36C448 36 560 16 668-52L656-28C566 40 448 54 290 54C134 54 36 36-26-14Z" fill="#ffb703" />
+            <path d="M40 22l16 12 16-10 18 16 20-12 20 14 22-12 22 14 22-12 24 12 22-12 24 12 24-12 24 10 24-12 24 8 24-14 24 4 24-16" fill="none" stroke="#e0203f" strokeWidth="8" />
             <g fill="var(--color-nuit-900)">
               <path d="M160 26C158-24 166-58 182-64C198-58 206-24 202 26Z" /><circle cx="182" cy="-78" r="13" />
               <path d="M430 24C428-38 436-74 452-80C468-74 476-38 472 20Z" /><circle cx="452" cy="-95" r="13" />
@@ -113,12 +113,15 @@ export function Etape({
         <div className="panorama photo">
           <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" />
           <div className="voile" />
-          <div className="mot">{title}</div>
         </div>
       ) : (
         <Panorama car={car}><div className="mot">{title}</div></Panorama>
       )}
-      <div className="panneau">{children}</div>
+      <div className="panneau">
+        {/* Sur une photo, le nom se pose en bas pour ne pas cacher la maison. */}
+        {photo && <div className="container-page pb-4 lg:pb-6">{title}</div>}
+        {children}
+      </div>
     </div>
   );
 }

@@ -298,7 +298,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section className="bg-linear-to-b from-[#e6a673] to-[#f6d9a8]">
+      <section className="bg-linear-to-b from-[#ff8f45] to-[#ffcf6b]">
         <div className="container-page py-20 lg:py-28">
           <h2 className="text-[clamp(3.2rem,11vw,9.5rem)] leading-[0.9] tracking-[-0.04em] text-nuit-900">{t("closingTitle")}</h2>
           <div className="mt-10 lg:mt-14">{search}</div>

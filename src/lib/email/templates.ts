@@ -21,12 +21,12 @@ export interface EmailMessage {
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function layout(title: string, body: string): string {
-  return `<!doctype html><html><body style="margin:0;background:#f7f4ee;font-family:Arial,Helvetica,sans-serif;color:#14233f">
+  return `<!doctype html><html><body style="margin:0;background:#fffaf0;font-family:Arial,Helvetica,sans-serif;color:#14233f">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:2px;border:1px solid #e0d7c9">
-<tr><td style="padding:24px 28px;border-bottom:1px solid #e0d7c9"><span style="font-family:Georgia,serif;font-size:22px;color:#10244a">Résidence Tabara</span>
+<table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:2px;border:1px solid #fce0b4">
+<tr><td style="padding:24px 28px;border-bottom:1px solid #fce0b4"><span style="font-family:Georgia,serif;font-size:22px;color:#0a2368">Résidence Tabara</span>
 <span style="font-size:13px;color:#626d84;margin-left:8px">Thiès · Saly</span></td></tr>
-<tr><td style="padding:28px"><h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#1c3d70;margin:0 0 16px">${esc(title)}</h1>${body}</td></tr>
+<tr><td style="padding:28px"><h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#0b4cc2;margin:0 0 16px">${esc(title)}</h1>${body}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -36,7 +36,7 @@ const row = (k: string, v: string) =>
 const table = (rows: string) => `<table role="presentation" width="100%" style="border-collapse:collapse;margin:16px 0">${rows}</table>`;
 const p = (s: string) => `<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${s}</p>`;
 const button = (href: string, label: string) =>
-  `<p style="margin:24px 0"><a href="${esc(href)}" style="background:#1c3d70;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:2px;font-weight:bold;font-size:14px">${esc(label)}</a></p>`;
+  `<p style="margin:24px 0"><a href="${esc(href)}" style="background:#0b4cc2;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:2px;font-weight:bold;font-size:14px">${esc(label)}</a></p>`;
 
 const L = {
   fr: {
