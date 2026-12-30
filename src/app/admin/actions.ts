@@ -355,7 +355,7 @@ export async function saveSettingsAction(_: ActionState, fd: FormData): Promise<
       bic: optStr(fd, "bic"),
       note: optStr(fd, "note"),
     }),
-    admin.setSetting("whatsapp", str(fd, "whatsapp").replace(/\D/g, "") || null),
+    admin.setSetting("whatsapp", str(fd, "whatsapp").replace(/\D/g, "")),
     admin.setSetting("pending_expiry_hours", hours),
   ]);
   refreshPublic();
