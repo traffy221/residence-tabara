@@ -50,6 +50,12 @@ Sécurité : en production sans Supabase, le dashboard, la prise de réservation
 Crons (`vercel.json`) : expiration des demandes non payées toutes les heures, import iCal toutes les 30 min.
 Le plan Vercel Hobby n'autorise ni l'usage commercial ni les crons plus fréquents qu'une fois par jour : prévoir **Pro**.
 
+### Netlify (site de test)
+
+`netlify.toml` et `netlify/functions/` remplacent `vercel.json` : mêmes tâches, mêmes horaires. Variables à saisir dans
+Netlify : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`.
+L'adresse du site est lue automatiquement. Une adresse en `netlify.app` n'est pas indexée par Google.
+
 ## Modifier les données de départ
 
 `src/lib/data/fixtures.ts` est la source unique ; régénérer le seed avec `npm run seed:generate`.
